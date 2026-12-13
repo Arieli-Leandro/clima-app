@@ -1,0 +1,92 @@
+{
+  "id": "apucarana",
+  "nome": "Apucarana",
+  "estado": "PR",
+  "latitude": -23.5508,
+  "longitude": -51.4608,
+  "alertaSms": {
+    "numero": "40199",
+    "texto": "Mande seu CEP por SMS para 40199 e receba os alertas da Defesa Civil de graça."
+  },
+  "contatos": [
+    { "nome": "Defesa Civil", "telefone": "199" },
+    { "nome": "Bombeiros", "telefone": "193" },
+    { "nome": "SAMU", "telefone": "192" },
+    { "nome": "Polícia Militar", "telefone": "190" },
+    { "nome": "Defesa Civil de Apucarana", "telefone": "[CONFIRMAR]" },
+    { "nome": "Copel (falta de luz)", "telefone": "[CONFIRMAR]" },
+    { "nome": "Sanepar (falta de água)", "telefone": "[CONFIRMAR]" }
+  ],
+  "checklist": [
+    { "id": "lanterna", "texto": "Lanterna com pilhas" },
+    { "id": "powerbank", "texto": "Power bank carregado" },
+    { "id": "vela", "texto": "Velas" },
+    { "id": "isqueiro", "texto": "Isqueiro ou fósforo" },
+    { "id": "agua", "texto": "Água para 3 dias (4 litros por pessoa por dia)" },
+    { "id": "comida", "texto": "Comida que não precisa de geladeira" },
+    { "id": "lona", "texto": "Lona e corda" },
+    { "id": "remedios", "texto": "Remédios de uso contínuo" },
+    { "id": "documentos", "texto": "Documentos num saco plástico" },
+    { "id": "radio", "texto": "Rádio a pilha" }
+  ],
+  "acoesAlerta": [
+    { "id": "carregar", "texto": "Carregue o celular e o power bank", "curto": "Carregue o celular", "icone": "battery-charging" },
+    { "id": "baldes", "texto": "Encha baldes e garrafas com água", "curto": "Encha baldes de água", "icone": "water" },
+    { "id": "tomadas", "texto": "Tire os aparelhos da tomada", "curto": "Tire tudo da tomada", "icone": "flash-off" },
+    { "id": "carro", "texto": "Guarde o carro longe de árvores e fios", "curto": "Carro longe de árvores", "icone": "car" },
+    { "id": "janelas", "texto": "Feche portas e janelas", "curto": "Feche portas e janelas", "icone": "home" },
+    { "id": "abrigo", "texto": "Fique longe de janelas durante o temporal", "curto": "Fique longe das janelas", "icone": "shield" },
+    { "id": "avisar", "texto": "Avise a família onde você está", "curto": "Avise a família", "icone": "chatbubbles" }
+  ],
+  "bateria": [
+    "Diminua o brilho da tela",
+    "Ative o modo de economia de bateria",
+    "Feche os apps que não está usando",
+    "Desligue Wi-Fi e Bluetooth se não precisar deles",
+    "Use o celular só para o essencial"
+  ],
+  "guias": [
+    {
+      "id": "comodo",
+      "titulo": "Cômodo seguro",
+      "icone": "home",
+      "itens": [
+        "Escolha um cômodo no meio da casa, com poucas ou nenhuma janela, como banheiro ou corredor",
+        "Fique longe de janelas, vidros e paredes externas",
+        "Evite cômodos embaixo de árvores grandes ou da caixa d'água",
+        "Se o telhado começar a soltar, fique abaixado perto de uma parede interna e proteja a cabeça",
+        "Leve celular, lanterna e power bank para lá antes do temporal"
+      ]
+    },
+    {
+      "id": "socorros",
+      "titulo": "Primeiros socorros",
+      "icone": "medkit",
+      "itens": [
+        "Corte: lave com água limpa e aperte com um pano limpo até parar de sangrar",
+        "Sangramento forte ou que não para: ligue 192",
+        "Choque elétrico: não toque na pessoa antes de desligar a energia e ligue 193",
+        "Suspeita de fratura: não mexa na parte machucada e peça ajuda",
+        "Pessoa desacordada ou sem respirar: ligue 192 e siga as instruções do atendente"
+      ]
+    },
+    {
+      "id": "depois",
+      "titulo": "Depois do temporal",
+      "icone": "construct",
+      "itens": [
+        "Fique longe de fios caídos e avise a Copel",
+        "Não suba no telhado com chuva ou vento",
+        "Fotografe os estragos para a Defesa Civil",
+        "Lona e água: a Defesa Civil distribui em pontos definidos na hora. Pontos em Apucarana: [CONFIRMAR]",
+        "Jogue fora comida que ficou muito tempo sem geladeira"
+      ]
+    }
+  ],
+  "acoesRapidas": [
+    { "id": "comodo", "icone": "home", "titulo": "Vá para o cômodo seguro", "guia": "comodo" },
+    { "id": "bateria", "icone": "battery-half", "titulo": "Poupe bateria", "detalhe": "bateria" },
+    { "id": "ligar", "icone": "call", "titulo": "Emergência? Ligue 193", "telefone": "193" }
+  ],
+  "pontos": []
+}

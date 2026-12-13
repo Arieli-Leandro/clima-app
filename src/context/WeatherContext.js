@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { Alert } from 'react-native';
 import * as Location from 'expo-location';
 import { fetchWeather, searchCities } from '../services/weatherApi';
+import { checkRisk, DEMO_TEMPORAL } from '../utils/risco';
  
 const WeatherContext = createContext(null);
  
@@ -18,6 +19,7 @@ export function WeatherProvider({ children }) {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [demo, setDemo] = useState(false);
  
   // Define o local e carrega a previsão dele
   const load = useCallback(async (loc) => {
@@ -85,6 +87,14 @@ export function WeatherProvider({ children }) {
   }, [load]);
  
   const refresh = useCallback(() => load(location), [load, location]);
+
+  let risco = { nivel: 0, hora: null, motivo: '' };
+  if (demo) {
+    risco = checkRisk(DEMO_TEMPORAL, 0, 24);
+  } else if (weather) {
+    const inicio = Math.max(0, weather.hourly.time.findIndex((t) => t >= weather.current.time));
+    risco = checkRisk(weather.hourly, inicio, 24);
+  }
  
   return (
     <WeatherContext.Provider
@@ -98,6 +108,9 @@ export function WeatherProvider({ children }) {
         refresh,
         searchCity: searchCities,
         selectLocation: load,
+        demo,
+        risco,
+        toggleDemo: () => setDemo((d) => !d),
       }}
     >
       {children}

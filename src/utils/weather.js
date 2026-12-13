@@ -11,3 +11,11 @@ export function describeWeather(code) {
   if (code >= 95) return { label: 'Tempestade', icon: 'thunderstorm' };
   return { label: 'Indefinido', icon: 'help-circle' };
 }
+
+export function corDoClima(icon) {
+  if (icon === 'sunny' || icon === 'partly-sunny') return '#FACC15';
+  if (icon === 'rainy') return '#38BDF8';
+  if (icon === 'thunderstorm') return '#FB923C';
+  if (icon === 'snow') return '#E2E8F0';
+  return '#94A3B8';
+}

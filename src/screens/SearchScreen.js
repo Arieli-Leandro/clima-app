@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import { useWeather } from '../context/WeatherContext';
 import { searchCities } from '../services/weatherApi';
 import { colors } from '../utils/theme';
@@ -44,121 +46,84 @@ export default function SearchScreen() {
   }
 
   return (
+    <SafeAreaView style={styles.screen} edges={['top']}>
+      <Text style={styles.title}>Cidades</Text>
 
-    <View style={styles.screen}>
-
-      <View style={styles.container_busca}>
-
+      <View style={styles.busca}>
+        <Ionicons name="search" size={22} color={colors.textSecondary} />
         <TextInput
           style={styles.input}
           placeholder="Buscar cidade (ex.: Londrina)"
-          placeholderTextColor={'#FFFFFF'}
+          placeholderTextColor={colors.textSecondary}
           value={query}
           onChangeText={setQuery}
           onSubmitEditing={onSearch}
           returnKeyType="search"
           autoCorrect={false}
         />
-
       </View>
 
       <View style={styles.actions}>
         <Pressable style={styles.btn} onPress={onSearch}>
           <Text style={styles.btnText}>Buscar</Text>
         </Pressable>
-        <Pressable style={[styles.btn, styles.btnAlt]} onPress={chooseMyLocation}>
-          <Text style={[styles.btnText, { color: colors.text }]}>Usar minha localização</Text>
+        <Pressable style={styles.btnAlt} onPress={chooseMyLocation}>
+          <Ionicons name="locate" size={20} color={colors.accent} />
+          <Text style={styles.btnAltText}>Usar minha localização</Text>
         </Pressable>
       </View>
 
       {busy && <ActivityIndicator color={colors.accent} style={{ marginTop: 16 }} />}
       {!!message && <Text style={styles.message}>{message}</Text>}
 
-      <FlatList
-        data={results}
-        keyExtractor={(c) => c.id}
-        style={{ marginTop: 12 }}
-        renderItem={({ item }) => (
-          <Pressable style={styles.item} onPress={() => choose(item)}>
-            <Text style={styles.itemName}>{item.name}</Text>
-            <Text style={styles.itemSub}>{[item.region, item.country].filter(Boolean).join(', ')}</Text>
-          </Pressable>
-        )}
-      />
-    </View>
+      {results.length > 0 && (
+        <FlatList
+          data={results}
+          keyExtractor={(c) => c.id}
+          style={styles.lista}
+          renderItem={({ item, index }) => (
+            <Pressable style={[styles.item, index > 0 && styles.separador]} onPress={() => choose(item)}>
+              <Ionicons name="location" size={22} color={colors.accent} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.itemName}>{item.name}</Text>
+                <Text style={styles.itemSub}>{[item.admin1 || item.region, item.country].filter(Boolean).join(' · ')}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+            </Pressable>
+          )}
+        />
+      )}
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 16 },
+  title: { color: colors.text, fontSize: 24, fontWeight: '700', paddingTop: 16, marginBottom: 12 },
 
-  screen: { 
-    flex: 1, 
-    backgroundColor: '#0F172A', 
-    padding: 16 
+  busca: {
+    flexDirection: 'row', alignItems: 'center', gap: 10, height: 52,
+    backgroundColor: colors.card, borderRadius: 14, paddingHorizontal: 14,
   },
+  input: { flex: 1, color: colors.text, fontSize: 16, height: 52 },
 
-  container_busca: {
-    paddingTop: 30,
-  },
-
-  input: { 
-    backgroundColor: colors.card, 
-    color: '#FFFFFF', 
-    borderRadius: 10, 
-    padding: 14, 
-    fontSize: 16, 
-    borderWidth: 1, 
-    borderColor: colors.line 
-  },
-
-  actions: { 
-    flexDirection: 'row', 
-    gap: 10, 
-    marginTop: 10 
-  },
-
+  actions: { flexDirection: 'row', gap: 10, marginTop: 12 },
   btn: {
-    backgroundColor: colors.card, 
-    paddingHorizontal: 16, 
-    paddingVertical: 12, 
-    borderRadius: 10,
-    borderColor: colors.line,
-    borderWidth: 1,
+    backgroundColor: colors.accent, borderRadius: 14, paddingHorizontal: 20,
+    height: 48, alignItems: 'center', justifyContent: 'center',
   },
-
-  btnAlt: { 
-    backgroundColor: colors.card, 
-    borderWidth: 1, 
-    borderColor: colors.line
+  btnText: { color: colors.background, fontSize: 16, fontWeight: '700' },
+  btnAlt: {
+    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
+    borderWidth: 1.5, borderColor: colors.accent, borderRadius: 14, height: 48,
   },
+  btnAltText: { color: colors.accent, fontSize: 15, fontWeight: '700' },
 
-  btnText: { 
-    color: "#FFFFFF", 
-    fontWeight: '700' 
-  },
+  message: { color: colors.text, marginTop: 14 },
 
-  message: { 
-    color: "#FFFFFF", 
-    marginTop: 14 
-  },
-
-  item: { 
-    backgroundColor: colors.card, 
-    borderRadius: 10, 
-    padding: 14, 
-    marginBottom: 8 
-  },
-
-  itemName: { 
-    color: colors.text, 
-    fontSize: 16, 
-    fontWeight: '600' 
-  },
-
-  itemSub: { 
-    color: "#ffffff93", 
-    fontSize: 13,
-    marginTop: 2 
-  },
-
+  lista: { marginTop: 16, marginBottom: 16, backgroundColor: colors.card, borderRadius: 18, flexGrow: 0 },
+  item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, paddingHorizontal: 16 },
+  separador: { borderTopWidth: 1, borderTopColor: colors.line },
+  itemName: { color: colors.text, fontSize: 16, fontWeight: '700' },
+  itemSub: { color: colors.textSecondary, fontSize: 13, marginTop: 2 },
 });

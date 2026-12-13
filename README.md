@@ -13,6 +13,8 @@ O projeto parte da **engenharia reversa** de uma solução de referência do mer
 - **Localização do dispositivo:** botão "Usar minha localização" com permissão e leitura do GPS.
 - **Atualização:** puxar a tela para recarregar e botão "Tentar novamente" em caso de erro.
 - **Tema escuro** com identidade visual consistente entre as telas.
+- **Aviso de risco:** a tela inicial avisa quando a previsão das próximas 24 horas mostra tempestade, rajadas ou chuva forte, usando as faixas de aviso do INMET.
+- **Preparar (funciona sem internet):** checklist "Se prepare" com barra de progresso, modo "Alerta chegou" com ações rápidas, telefones úteis com botão de ligar e instrução para receber alertas por SMS (CEP para 40199).
 
 ## 📱 Telas
 
@@ -78,11 +80,24 @@ Depois, leia o QR Code exibido no terminal com o **Expo Go** (Android) ou com a 
 
 ## 🧪 Testes
 
-Os testes de unidade usam o **Jest** e cobrem a função `dayName` (retorna "Hoje" para o primeiro dia e a abreviação do dia da semana para os demais).
+Os testes de unidade usam o **Jest** e cobrem a função `dayName`, a função `describeWeather`, o aviso de risco (`risco.js`), o progresso do checklist e os dados das cidades.
 
 ```bash
 npm test
 ```
+
+Para rodar a análise do temporal de 21/09/2026 em Apucarana (compara a previsão arquivada da Open-Meteo com o aviso do app e salva um CSV em `resultados/`):
+
+```bash
+npm run analise
+```
+
+## 🏙️ Dados das cidades
+
+- Cada cidade tem um arquivo JSON em `src/data/cidades/` (por exemplo, `apucarana.json`) com contatos, checklist e ações de alerta.
+- Para adicionar uma cidade, basta criar o JSON e registrá-lo em `src/data/cidades/index.js`.
+- O campo `pontos` fica reservado para o mapa de lugares seguros da próxima versão.
+- Telefones marcados com `[CONFIRMAR]` ainda precisam ser conferidos.
 
 ## 🔎 Fluxo de funcionamento
 

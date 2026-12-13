@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useWeather } from '../context/WeatherContext';
 import { colors } from '../utils/theme';
-import { describeWeather } from '../utils/weather';
+import { corDoClima, describeWeather } from '../utils/weather';
 
 export default function HourlyScreen() {
   const { weather, loading, location } = useWeather();
@@ -27,86 +27,56 @@ export default function HourlyScreen() {
   }));
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.barra_navegacao}>
-        <Text style={styles.title}>Próximas 24 horas</Text>
-        <Text style={styles.subtitle}>{location.name}</Text>
-      </View>
-      
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <Text style={styles.title}>Próximas 24 horas</Text>
+      <Text style={styles.subtitle}>{location.name}</Text>
+
       <FlatList
         data={items}
         keyExtractor={(item) => item.time}
-        contentContainerStyle={{ padding: 16, gap: 8 }}
-        renderItem={({ item }) => (
-          <View style={styles.row}>
-            <Text style={styles.hour}>{item.time.slice(11, 16)}</Text>
-            <Ionicons name={describeWeather(item.code).icon} size={26} color={colors.primary} />
-            <Text style={styles.rain}>{item.rain ?? 0}%</Text>
-            <Text style={styles.temp}>{Math.round(item.temp)}°</Text>
-          </View>
-        )}
+        style={styles.lista}
+        renderItem={({ item, index }) => {
+          const icon = describeWeather(item.code).icon;
+          return (
+            <View style={[styles.row, index === 0 && styles.agora, index > 1 && styles.separador]}>
+              <Text style={[styles.hour, index === 0 && styles.agoraTexto]}>
+                {index === 0 ? 'Agora' : item.time.slice(11, 16)}
+              </Text>
+              <Ionicons name={icon} size={26} color={corDoClima(icon)} />
+              <View style={styles.rain}>
+                {item.rain > 0 && (
+                  <>
+                    <Ionicons name="water" size={12} color="#38BDF8" />
+                    <Text style={styles.rainText}>{item.rain}%</Text>
+                  </>
+                )}
+              </View>
+              <Text style={styles.temp}>{Math.round(item.temp)}°</Text>
+            </View>
+          );
+        }}
       />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-
-  container: { 
-    flex: 1, 
-    backgroundColor: colors.background 
-  },
-
+  container: { flex: 1, backgroundColor: colors.background },
   center: { alignItems: 'center', justifyContent: 'center' },
+  title: { color: colors.text, fontSize: 24, fontWeight: '700', paddingHorizontal: 16, paddingTop: 16 },
+  subtitle: { color: colors.textSecondary, fontSize: 15, paddingHorizontal: 16, marginBottom: 12 },
 
-  title: { 
-    color: colors.text, 
-    fontSize: 24, 
-    fontWeight: '700', 
-    paddingHorizontal: 16, 
-    paddingTop: 16 
-  },
-
-  subtitle: { 
-    color: colors.textSecondary, 
-    paddingHorizontal: 16 
-  },
-
+  lista: { marginHorizontal: 16, marginBottom: 16, backgroundColor: colors.card, borderRadius: 20 },
   row: {
-    flexDirection: 'row', 
-    alignItems: 'center', 
-    justifyContent: 'space-between',
-    backgroundColor: colors.card, 
-    borderRadius: 14, 
-    paddingVertical: 14, 
-    paddingHorizontal: 16,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    paddingVertical: 14, paddingHorizontal: 16,
   },
+  separador: { borderTopWidth: 1, borderTopColor: colors.line },
+  agora: { borderWidth: 2, borderColor: colors.accent, borderRadius: 20 },
+  agoraTexto: { fontWeight: '700' },
 
-  hour: { 
-    color: colors.text, 
-    fontSize: 16, 
-    width: 60 
-  },
-
-  rain: { 
-    color: colors.textSecondary, 
-    width: 50, 
-    textAlign: 'center' 
-  },
-
-  temp: { 
-    color: colors.text, 
-    fontSize: 18, 
-    fontWeight: '600', 
-    width: 50, 
-    textAlign: 'right' 
-  },
-
-  barra_navegacao : {
-
-    paddingBottom: 8,
-
-
-  }
-
+  hour: { color: colors.text, fontSize: 16, width: 60 },
+  rain: { flexDirection: 'row', alignItems: 'center', gap: 3, width: 56, justifyContent: 'center' },
+  rainText: { color: '#38BDF8', fontSize: 14 },
+  temp: { color: colors.text, fontSize: 18, fontWeight: '700', width: 50, textAlign: 'right' },
 });
